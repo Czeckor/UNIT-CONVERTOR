@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter</title>
+    <style>
+   body {
+    font-family: Arial, sans-serif;
+    background-color: #396388; /* Light blue background color */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url("weather.JPG");
+
+}
+
+.container {
+    text-align: center;
+    background-color: #f71f5f; /* White background for the converter box */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 300px;
+}
+
+h {
+    color: #510cf3;
+    text-align: center;
+}
+
+.converter {
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+input, select {
+    padding: 8px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+h2 {
+    color: #f3d218;
+    margin-top: 20px;
+}
+
+</style>    
+</head>
+<body>
+    <h>Unit conveter</hh>
+    <div class="container">
+        <h1> width
+            <button onclick="window.location.href='index.html'">length</button>   
+        </h1>
+
+        <div class="converter">
+            <div>
+                <label for="inputValue">Value:</label>
+                <input type="numbers" id="inputValue" placeholder="Enter value">
+            </div>
+            <div>
+                <label for="fromUnit">From:</label>
+                <select id="fromUnit">
+                    <option value=""></option>
+                    <option value="gram">gram</option>
+                    <option value="kilogram">kilogram</option>
+                    <option value="pound">pound</option>
+                    <option value="ounce">ounce</option>
+
+
+                </select>
+            </div>
+            <div>
+                <label for="toUnit">To:</label>
+                <select id="toUnit">
+                    <option value=""></option>
+                    <option value="gram">gram</option>
+                    <option value="kilogram">kilogram</option>
+                    <option value="pound">pound</option>
+                    <option value="ounce">ounce</option>
+                </select>
+            </div>
+            <div>
+                <button onclick="convert()">Convert</button>
+                <button  type="button" onclick="clearFields()">Clear</button>
+            </div>
+            <div>
+                <h2>Converted Value: <span id="outputValue"></span></h2>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        function convert() {
+            const inputValue = parseFloat(document.getElementById('inputValue').value);
+            const fromUnit = document.getElementById('fromUnit').value;
+            const toUnit = document.getElementById('toUnit').value;
+            let result;
+
+            if (isNaN(inputValue)) {
+                alert("Please enter a valid number.");
+                return;
+            }
+
+            if (fromUnit === toUnit) {
+                alert("Please select different units for conversion.");
+                return;
+            } 
+
+            // Conversion factors
+            const conversionFactors = {
+                gram: {
+                    kilogram: 0.001,
+                    pound: 0.00220462,
+                    ounce: 0.035274
+                },
+                kilogram: {
+                    gram: 1000,
+                    pound: 2.20462,
+                    ounce: 35.274
+                },
+                pound: {
+                    kilogram: 0.4533592,
+                    gram: 453.592,
+                    ounce: 16
+                },
+                ounce: {
+                    kilogram: 0.0283495,
+                    gram: 28.3495,
+                    pound: 0.0625
+                }
+            };
+
+            if (fromUnit === 'gram') {
+                result = inputValue * conversionFactors.gram[toUnit];
+            } else if (fromUnit === 'kilogram') {
+                result = inputValue * conversionFactors.kilogram[toUnit];
+            } else if (fromUnit === 'pound') {
+                result = inputValue * conversionFactors.pound[toUnit];
+            } else if (fromUnit === 'ounce') {
+                result = inputValue * conversionFactors.ounce[toUnit];
+            }
+
+            document.getElementById('outputValue').textContent = result.toFixed(4);
+        }
+
+        function clearFields(){
+            alert('Clearing Field...!'); //test if function is called
+            document.getElementById('inputValue').value =""; // clears the input box
+            document.getElementById('fromUnit').selectedIndex ="";
+            document.getElementById('toUnit').selectedIndex ="";
+            document.getElementById('outputValue').textContent = ""; // clears the result display
+        }
+
+        </script>
+    
+</body>
+</html>
